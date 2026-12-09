@@ -3,9 +3,13 @@ import {
   ArrowLeft,
   ChevronRight,
   Cpu,
+  Download,
+  ExternalLink,
+  FileText,
   HardDrive,
   Headphones,
   HeartHandshake,
+  Layers,
   MessageSquareHeart,
   Network,
   ShieldCheck,
@@ -13,20 +17,14 @@ import {
   Wrench,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import {
-  ModuloB1SituacionActual,
-  ModuloB2EquipoTrabajo,
-} from '../components/BlandasModulos';
-import {
-  ModuloA1CasoEstudio,
-  ModuloA2EquipoTrabajo,
-} from '../components/TecnicasModulos';
+import PdfCanvasViewer from '../components/PdfCanvasViewer';
+import SoporteTecnicoPanel from '../components/SoporteTecnicoPanel';
 
 export interface SesionDidacticaProps {
   onBack?: () => void;
 }
 
-type SkillTab = 'tecnicas' | 'blandas';
+type SkillTab = 'tecnicas' | 'blandas' | 'soporte';
 
 interface ContextTip {
   id: string;
@@ -141,7 +139,11 @@ export default function SesionDidactica1({ onBack }: SesionDidacticaProps) {
   const handleTabChange = (nextTab: SkillTab) => {
     setActiveTab(nextTab);
     setSelectedTipId(
-      nextTab === 'tecnicas' ? 'diagnostico-hardware' : 'empatia-frustracion'
+      nextTab === 'tecnicas'
+        ? 'diagnostico-hardware'
+        : nextTab === 'blandas'
+          ? 'empatia-frustracion'
+          : null
     );
   };
 
@@ -346,6 +348,34 @@ export default function SesionDidactica1({ onBack }: SesionDidacticaProps) {
                         aria-hidden="true"
                       />
                     </button>
+
+                    <button
+                      type="button"
+                      onClick={() => handleTabChange('soporte')}
+                      className={`group flex cursor-pointer items-center justify-between gap-3 rounded-xl border p-3.5 text-left transition-all duration-150 ${
+                        activeTab === 'soporte'
+                          ? 'border-[#D97706]/50 bg-white shadow-[0_10px_25px_-8px_rgba(217,119,6,0.28)]'
+                          : 'border-stone-200/80 bg-white/70 hover:border-[#D97706]/40 hover:bg-white'
+                      }`}
+                    >
+                      <div className="flex items-center gap-3.5">
+                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#F59E0B] to-[#B45309] text-white shadow-[0_8px_20px_-4px_rgba(217,119,6,0.5)]">
+                          <Layers className="h-5 w-5" aria-hidden="true" />
+                        </div>
+                        <div>
+                          <p className="font-display text-sm font-bold text-[#0F172A]">
+                            Pilar 03 · Soporte Técnico
+                          </p>
+                          <p className="mt-0.5 text-xs text-slate-500">
+                            Documento formal en PDF
+                          </p>
+                        </div>
+                      </div>
+                      <ChevronRight
+                        className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-[#B45309]"
+                        aria-hidden="true"
+                      />
+                    </button>
                   </div>
 
                   <div className="grid grid-cols-3 gap-2 border-t border-stone-200/80 pt-3.5 text-center">
@@ -380,7 +410,7 @@ export default function SesionDidactica1({ onBack }: SesionDidacticaProps) {
             <div
               role="tablist"
               aria-label="Categorías de habilidades del STU"
-              className="grid grid-cols-1 gap-2 rounded-[calc(1.5rem-1.5px)] bg-white/85 p-2 backdrop-blur-xl sm:grid-cols-2"
+              className="grid grid-cols-1 gap-2 rounded-[calc(1.5rem-1.5px)] bg-white/85 p-2 backdrop-blur-xl lg:grid-cols-3"
             >
               <button
                 type="button"
@@ -389,7 +419,7 @@ export default function SesionDidactica1({ onBack }: SesionDidacticaProps) {
                 aria-selected={activeTab === 'tecnicas'}
                 aria-controls="panel-tecnicas"
                 onClick={() => handleTabChange('tecnicas')}
-                className={`group relative flex cursor-pointer items-center justify-between gap-3 rounded-2xl px-6 py-4 text-left transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] ${
+                className={`group relative flex cursor-pointer items-center justify-between gap-3 rounded-2xl px-5 py-4 text-left transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] ${
                   activeTab === 'tecnicas'
                     ? 'text-white'
                     : 'text-slate-600 hover:bg-stone-100/80 hover:text-[#0F172A]'
@@ -434,7 +464,7 @@ export default function SesionDidactica1({ onBack }: SesionDidacticaProps) {
                       : 'text-slate-400'
                   }`}
                 >
-                  A.1 – A.2
+                  PDF
                 </span>
               </button>
 
@@ -445,7 +475,7 @@ export default function SesionDidactica1({ onBack }: SesionDidacticaProps) {
                 aria-selected={activeTab === 'blandas'}
                 aria-controls="panel-blandas"
                 onClick={() => handleTabChange('blandas')}
-                className={`group relative flex cursor-pointer items-center justify-between gap-3 rounded-2xl px-6 py-4 text-left transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F766E] ${
+                className={`group relative flex cursor-pointer items-center justify-between gap-3 rounded-2xl px-5 py-4 text-left transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F766E] ${
                   activeTab === 'blandas'
                     ? 'text-white'
                     : 'text-slate-600 hover:bg-stone-100/80 hover:text-[#0F172A]'
@@ -493,7 +523,63 @@ export default function SesionDidactica1({ onBack }: SesionDidacticaProps) {
                       : 'text-slate-400'
                   }`}
                 >
-                  B.1 – B.2
+                  PDF
+                </span>
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                id="tab-soporte"
+                aria-selected={activeTab === 'soporte'}
+                aria-controls="panel-soporte"
+                onClick={() => handleTabChange('soporte')}
+                className={`group relative flex cursor-pointer items-center justify-between gap-3 rounded-2xl px-5 py-4 text-left transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B45309] ${
+                  activeTab === 'soporte'
+                    ? 'text-white'
+                    : 'text-slate-600 hover:bg-stone-100/80 hover:text-[#0F172A]'
+                }`}
+              >
+                {activeTab === 'soporte' && (
+                  <motion.span
+                    layoutId="sesion1-command-tab"
+                    transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                    className="absolute inset-0 rounded-2xl bg-gradient-to-r from-[#B45309] via-[#D97706] to-[#1D4ED8] shadow-[0_12px_28px_-6px_rgba(217,119,6,0.5)]"
+                  />
+                )}
+                <div className="relative z-10 flex items-center gap-3.5">
+                  <span
+                    className={`flex h-10 w-10 items-center justify-center rounded-xl transition-all ${
+                      activeTab === 'soporte'
+                        ? 'bg-white/20 text-white shadow-[0_0_16px_rgba(255,255,255,0.35)] animate-pulse'
+                        : 'bg-[#D97706]/12 text-[#B45309] group-hover:scale-105'
+                    }`}
+                  >
+                    <Layers className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <span className="font-display block text-base font-bold tracking-tight">
+                      Soporte Técnico
+                    </span>
+                    <span
+                      className={`block text-xs ${
+                        activeTab === 'soporte'
+                          ? 'text-amber-50'
+                          : 'text-slate-500'
+                      }`}
+                    >
+                      Documento formal del trabajo
+                    </span>
+                  </div>
+                </div>
+                <span
+                  className={`relative z-10 font-mono text-xs font-bold tabular-nums ${
+                    activeTab === 'soporte'
+                      ? 'text-amber-100'
+                      : 'text-slate-400'
+                  }`}
+                >
+                  PDF
                 </span>
               </button>
             </div>
@@ -644,13 +730,73 @@ export default function SesionDidactica1({ onBack }: SesionDidacticaProps) {
                     </div>
                   </div>
 
-                  {/* Dos cuadros interactivos (A.1 y A.2) */}
-                  <div className="mt-10 space-y-8">
-                    <ModuloA1CasoEstudio />
-                    <ModuloA2EquipoTrabajo />
+                  {/* Trabajo formal completo en formato PDF */}
+                  <div className="mt-10">
+                    <section
+                      aria-labelledby="pdf-tecnicas-heading"
+                      className="rounded-3xl bg-gradient-to-br from-[#1D4ED8]/45 via-[#0D9488]/35 to-[#D97706]/35 p-[1.5px] shadow-md"
+                    >
+                      <div className="overflow-hidden rounded-[calc(1.5rem-1.5px)] bg-white/95 p-5 backdrop-blur-md sm:p-8">
+                        <div className="flex flex-col justify-between gap-5 border-b border-stone-200/80 pb-6 lg:flex-row lg:items-center">
+                          <div className="flex items-start gap-4">
+                            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#2563EB] to-[#0F766E] text-white shadow-[0_10px_24px_-6px_rgba(29,78,216,0.45)]">
+                              <FileText className="h-6 w-6" aria-hidden="true" />
+                            </div>
+                            <div>
+                              <p className="font-mono text-xs font-bold tracking-wide text-[#1D4ED8] tabular-nums">
+                                Entrega formal · 04 páginas · Sección 13 B
+                              </p>
+                              <h3
+                                id="pdf-tecnicas-heading"
+                                className="font-display mt-1 text-xl font-bold tracking-tight text-[#0F172A] sm:text-2xl"
+                              >
+                                Documento formal del trabajo (PDF — Normas UPEL/APA)
+                              </h3>
+                              <p className="mt-1.5 max-w-2xl text-xs leading-relaxed text-slate-600 sm:text-sm">
+                                Versión académica completa presentada por Samuel
+                                Tovar (UNEXCA / UNETI — Proyecto Socio
+                                Tecnológico) con el desarrollo formal de
+                                Habilidades Técnicas en formato institucional.
+                              </p>
+                            </div>
+                          </div>
+
+                          <div className="flex flex-wrap items-center gap-3 shrink-0">
+                            <a
+                              href="/Habilidades-tecnicas.pdf"
+                              download="Habilidades-tecnicas.pdf"
+                              className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-gradient-to-r from-[#1D4ED8] to-[#0F766E] px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:shadow-[0_10px_22px_-6px_rgba(29,78,216,0.45)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] whitespace-nowrap shrink-0"
+                            >
+                              <Download className="h-4 w-4" aria-hidden="true" />
+                              <span>Descargar PDF</span>
+                            </a>
+
+                            <a
+                              href="/Habilidades-tecnicas.pdf"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-stone-200 bg-[#FAF8F3] px-4 py-2.5 text-xs font-semibold text-[#0F172A] shadow-xs transition-all duration-150 hover:-translate-y-0.5 hover:border-[#1D4ED8]/50 hover:bg-white hover:text-[#1D4ED8] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] whitespace-nowrap shrink-0"
+                            >
+                              <ExternalLink
+                                className="h-4 w-4"
+                                aria-hidden="true"
+                              />
+                              <span>Abrir en pestaña nueva</span>
+                            </a>
+                          </div>
+                        </div>
+
+                        <div className="mt-6">
+                          <PdfCanvasViewer
+                            url="/Habilidades-tecnicas.pdf"
+                            downloadName="Habilidades-tecnicas.pdf"
+                          />
+                        </div>
+                      </div>
+                    </section>
                   </div>
                 </motion.div>
-              ) : (
+              ) : activeTab === 'blandas' ? (
                 <motion.div
                   key="panel-blandas"
                   role="tabpanel"
@@ -792,11 +938,85 @@ export default function SesionDidactica1({ onBack }: SesionDidacticaProps) {
                     </div>
                   </div>
 
-                  {/* Dos cuadros interactivos (B.1 y B.2) */}
-                  <div className="mt-10 space-y-8">
-                    <ModuloB1SituacionActual />
-                    <ModuloB2EquipoTrabajo />
+                  {/* Trabajo formal completo en formato PDF */}
+                  <div className="mt-10">
+                    <section
+                      aria-labelledby="pdf-blandas-heading"
+                      className="rounded-3xl bg-gradient-to-br from-[#0D9488]/45 via-emerald-500/30 to-[#D97706]/40 p-[1.5px] shadow-md"
+                    >
+                      <div className="overflow-hidden rounded-[calc(1.5rem-1.5px)] bg-white/95 p-5 backdrop-blur-md sm:p-8">
+                        <div className="flex flex-col justify-between gap-5 border-b border-stone-200/80 pb-6 lg:flex-row lg:items-center">
+                          <div className="flex items-start gap-4">
+                            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0F766E] to-[#D97706] text-white shadow-[0_10px_24px_-6px_rgba(13,148,136,0.45)]">
+                              <FileText className="h-6 w-6" aria-hidden="true" />
+                            </div>
+                            <div>
+                              <p className="font-mono text-xs font-bold tracking-wide text-[#0F766E] tabular-nums">
+                                Entrega formal · 06 páginas · Sección 13 B
+                              </p>
+                              <h3
+                                id="pdf-blandas-heading"
+                                className="font-display mt-1 text-xl font-bold tracking-tight text-[#0F172A] sm:text-2xl"
+                              >
+                                Documento formal del trabajo (PDF — Normas UPEL/APA)
+                              </h3>
+                              <p className="mt-1.5 max-w-2xl text-xs leading-relaxed text-slate-600 sm:text-sm">
+                                Versión académica completa presentada por Samuel
+                                Tovar (UNEXCA / UNETI — Proyecto Socio
+                                Tecnológico) con el desarrollo formal de
+                                Habilidades Blandas en formato institucional.
+                              </p>
+                            </div>
+                          </div>
+
+                          <div className="flex flex-wrap items-center gap-3 shrink-0">
+                            <a
+                              href="/Habilidades-blandas.pdf"
+                              download="Habilidades-blandas.pdf"
+                              className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-gradient-to-r from-[#0F766E] to-[#D97706] px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:shadow-[0_10px_22px_-6px_rgba(13,148,136,0.45)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F766E] whitespace-nowrap shrink-0"
+                            >
+                              <Download className="h-4 w-4" aria-hidden="true" />
+                              <span>Descargar PDF</span>
+                            </a>
+
+                            <a
+                              href="/Habilidades-blandas.pdf"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-stone-200 bg-[#FAF8F3] px-4 py-2.5 text-xs font-semibold text-[#0F172A] shadow-xs transition-all duration-150 hover:-translate-y-0.5 hover:border-[#0D9488]/50 hover:bg-white hover:text-[#0F766E] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F766E] whitespace-nowrap shrink-0"
+                            >
+                              <ExternalLink
+                                className="h-4 w-4"
+                                aria-hidden="true"
+                              />
+                              <span>Abrir en pestaña nueva</span>
+                            </a>
+                          </div>
+                        </div>
+
+                        <div className="mt-6">
+                          <PdfCanvasViewer
+                            url="/Habilidades-blandas.pdf"
+                            downloadName="Habilidades-blandas.pdf"
+                          />
+                        </div>
+                      </div>
+                    </section>
                   </div>
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="panel-soporte"
+                  role="tabpanel"
+                  id="panel-soporte"
+                  aria-labelledby="tab-soporte"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                  className="min-h-[500px]"
+                >
+                  <SoporteTecnicoPanel />
                 </motion.div>
               )}
             </AnimatePresence>
