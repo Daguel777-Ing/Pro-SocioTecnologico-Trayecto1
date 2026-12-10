@@ -10,12 +10,12 @@ import {
   FileText,
   HardDrive,
   Laptop,
+  Mail,
   MapPin,
   MonitorCheck,
   MonitorSmartphone,
   Network,
   ShieldAlert,
-  TicketCheck,
   Wrench,
 } from 'lucide-react';
 import { motion } from 'motion/react';
@@ -23,6 +23,62 @@ import { INVENTARIO_TECNICO } from '../data/inventarioData';
 
 const DASHBOARD_URL =
   'https://datastudio.google.com/embed/reporting/12cb78d3-4221-4f5c-9dc6-d832217e809d/page/3nZDG';
+
+function OfficialMailEmblem() {
+  return (
+    <svg
+      viewBox="0 0 32 32"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      className="h-7 w-7"
+    >
+      <path
+        d="M5 24.5H8.8V15.3L3.5 11.4V23C3.5 23.83 4.17 24.5 5 24.5Z"
+        fill="#4285F4"
+      />
+      <path
+        d="M23.2 24.5H27C27.83 24.5 28.5 23.83 28.5 23V11.4L23.2 15.3V24.5Z"
+        fill="#34A853"
+      />
+      <path
+        d="M23.2 8.9V15.3L28.5 11.4V9.7C28.5 7.85 26.4 6.8 24.9 7.9L23.2 8.9Z"
+        fill="#FBBC04"
+      />
+      <path
+        d="M8.8 15.3V8.9L16 14.2L23.2 8.9V15.3L16 20.6L8.8 15.3Z"
+        fill="#EA4335"
+      />
+      <path
+        d="M3.5 9.7V11.4L8.8 15.3V8.9L7.1 7.9C5.6 6.8 3.5 7.85 3.5 9.7Z"
+        fill="#C5221F"
+      />
+    </svg>
+  );
+}
+
+function OfficialWhatsAppEmblem() {
+  return (
+    <svg
+      viewBox="0 0 32 32"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      className="h-7 w-7"
+    >
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M16 3C8.82 3 3 8.82 3 16C3 18.42 3.66 20.69 4.82 22.64L3.35 28.02L8.86 26.58C10.97 27.74 13.41 28.4 16 28.4C23.18 28.4 29 22.58 29 15.4C29 8.22 23.18 3 16 3Z"
+        fill="#25D366"
+      />
+      <path
+        d="M21.84 18.88C21.52 18.72 19.94 17.94 19.65 17.83C19.35 17.73 19.14 17.67 18.92 17.99C18.71 18.31 18.09 19.04 17.9 19.25C17.72 19.47 17.53 19.49 17.21 19.33C16.89 19.17 15.86 18.83 14.64 17.74C13.69 16.9 13.05 15.85 12.86 15.53C12.68 15.21 12.84 15.04 13 14.88C13.14 14.74 13.32 14.51 13.48 14.32C13.64 14.13 13.7 14 13.8 13.79C13.91 13.57 13.86 13.38 13.78 13.22C13.7 13.06 13.06 11.49 12.79 10.85C12.53 10.22 12.26 10.31 12.06 10.3C11.88 10.29 11.66 10.29 11.45 10.29C11.23 10.29 10.88 10.37 10.59 10.69C10.29 11.01 9.46 11.79 9.46 13.36C9.46 14.93 10.61 16.46 10.77 16.67C10.93 16.89 13.04 20.14 16.27 21.53C17.04 21.86 17.64 22.06 18.11 22.21C18.88 22.46 19.58 22.42 20.14 22.34C20.76 22.25 22.04 21.56 22.31 20.81C22.58 20.06 22.58 19.42 22.5 19.28C22.42 19.15 22.16 19.04 21.84 18.88Z"
+        fill="#FFFFFF"
+      />
+    </svg>
+  );
+}
 
 interface EquipmentDistribution {
   id: string;
@@ -71,18 +127,18 @@ const SUPPORT_STEPS = [
     label: 'Paso 1',
     title: 'Reporte Estandarizado',
     description:
-      'El usuario registra la falla en GLPI; se prohíben las solicitudes informales por WhatsApp o pasillo.',
+      'El trabajador reporta la falla enviando un mensaje al correo electrónico de soporte o al WhatsApp oficial de soporte (indicando sede, equipo y falla), evitando avisos sueltos de pasillo.',
     accent: 'text-[#1D4ED8]',
     iconBg: 'bg-[#1D4ED8] text-white',
     borderAccent: 'border-t-[#1D4ED8]',
-    icon: TicketCheck,
+    icon: Mail,
   },
   {
     step: '02',
     label: 'Paso 2',
     title: 'Triaje y Diagnóstico Remoto',
     description:
-      'El técnico evalúa el ticket y se conecta vía AnyDesk (si el equipo tiene red) para intentar resolverlo a distancia, especialmente vital para las sucursales.',
+      'El técnico revisa el reporte recibido por correo o WhatsApp y se conecta vía AnyDesk (si el equipo tiene red) para intentar resolverlo a distancia, especialmente vital para las sucursales.',
     accent: 'text-[#0F766E]',
     iconBg: 'bg-[#0F766E] text-white',
     borderAccent: 'border-t-[#0D9488]',
@@ -104,7 +160,7 @@ const SUPPORT_STEPS = [
     label: 'Paso 4',
     title: 'Cierre y SLA',
     description:
-      'Se documenta la solución en GLPI y el usuario completa una breve encuesta de conformidad para cerrar el ticket.',
+      'Se anota la solución en el registro interno de soporte, se avisa al usuario por correo o WhatsApp y se confirma su conformidad para cerrar el caso.',
     accent: 'text-[#3730A3]',
     iconBg: 'bg-[#3730A3] text-white',
     borderAccent: 'border-t-[#4338CA]',
@@ -642,21 +698,35 @@ export default function DiagnosticoTecnologico() {
           </div>
 
           <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
-            <div className="flex items-start gap-4 rounded-xl border border-[#1D4ED8]/30 bg-[#EFF6FF]/65 p-6">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#1D4ED8] text-white shadow-xs">
-                <TicketCheck className="h-5 w-5" aria-hidden="true" />
-              </div>
+            <div className="flex flex-col justify-between rounded-xl border border-[#1D4ED8]/30 bg-[#EFF6FF]/65 p-6">
               <div>
-                <p className="text-xs font-semibold text-[#1D4ED8]">
-                  Sistema de Tickets
-                </p>
-                <h4 className="font-display mt-1 text-lg font-bold text-[#0F172A]">
-                  Implementación de GLPI
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5">
+                    <div
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-stone-200/90 bg-white shadow-xs"
+                      title="Correo electrónico institucional"
+                    >
+                      <OfficialMailEmblem />
+                    </div>
+                    <div
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-emerald-200/90 bg-white shadow-xs"
+                      title="WhatsApp oficial de soporte"
+                    >
+                      <OfficialWhatsAppEmblem />
+                    </div>
+                  </div>
+                  <span className="text-xs font-semibold text-[#1D4ED8]">
+                    Canales de Atención
+                  </span>
+                </div>
+
+                <h4 className="font-display mt-4 text-lg font-bold text-[#0F172A]">
+                  Correo y WhatsApp de Soporte
                 </h4>
                 <p className="mt-1.5 text-sm leading-relaxed text-slate-700">
-                  Gestión centralizada de incidencias, inventario tecnológico y
-                  base de conocimientos para unificar los reportes de todas las
-                  sedes.
+                  Recepción ordenada de fallas por correo electrónico
+                  institucional y línea oficial de WhatsApp de soporte, con
+                  registro interno de seguimiento para las cuatro sedes.
                 </p>
               </div>
             </div>

@@ -57,7 +57,7 @@ const TECHNICAL_TIPS: ContextTip[] = [
     id: 'soporte-remoto',
     title: 'Soporte remoto a 3 sucursales',
     summary:
-      'Administrar mesas de ayuda GLPI y conexiones AnyDesk para asistir a Bolívar, Mérida y Margarita sin detener operaciones.',
+      'Atender reportes recibidos por correo y WhatsApp de soporte, hoja de control y conexiones AnyDesk para asistir a Bolívar, Mérida y Margarita sin detener operaciones.',
     actionNote:
       'Estandariza guías de verificación de red local para resolver fallas de conectividad en menos de 15 minutos.',
     icon: Network,
@@ -308,7 +308,7 @@ export default function SesionDidactica1({ onBack }: SesionDidacticaProps) {
                             Pilar 01 · Habilidades Técnicas
                           </p>
                           <p className="mt-0.5 text-xs text-slate-500">
-                            Hardware, diagnóstico, redes y soporte GLPI
+                            Hardware, diagnóstico, redes y registro de soporte
                           </p>
                         </div>
                       </div>
@@ -453,7 +453,7 @@ export default function SesionDidactica1({ onBack }: SesionDidacticaProps) {
                           : 'text-slate-500'
                       }`}
                     >
-                      Hardware, diagnóstico, redes y GLPI
+                      Hardware, redes y registro de soporte
                     </span>
                   </div>
                 </div>

@@ -161,7 +161,7 @@ const CASE_PROBLEMS_DATA: CaseProblemRow[] = [
     id: 8,
     problema:
       'Los 48 trabajadores reportan fallas en desorden y a veces se olvidan casos urgentes',
-    habilidad: 'Usar una plataforma de reportes o tickets (como GLPI)',
+    habilidad: 'Gestionar reportes por correo y WhatsApp de soporte con registro interno',
     justificacion:
       'Para anotar cada problema en orden, atender primero los más urgentes y guardar un historial de cada arreglo.',
     marco: 'ITIL (Atención al usuario)',
@@ -256,9 +256,9 @@ const TEAM_SKILLS_DATA: TeamSkillRow[] = [
     integrante: 'Carlos Mendoza',
     iniciales: 'CM',
     habilidad:
-      'Llevar el orden de los reportes y solicitudes de ayuda en GLPI',
+      'Llevar el orden de los reportes recibidos por correo y WhatsApp en el registro de soporte',
     evidencia:
-      'Captura de pantalla de un ticket de falla creado para una computadora de la sede principal.',
+      'Hoja de control con el registro de un reporte atendido para una computadora de la sede principal.',
     icon: Ticket,
   },
   {

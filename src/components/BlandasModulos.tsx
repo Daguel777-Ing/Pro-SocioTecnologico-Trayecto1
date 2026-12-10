@@ -118,7 +118,7 @@ const SOFT_SITUATIONS_DATA: SoftSituationRow[] = [
   {
     id: 5,
     situacion:
-      'Los trabajadores no quieren usar el sistema nuevo de reportes (GLPI)',
+      'Los trabajadores no quieren usar los canales oficiales (correo y WhatsApp de soporte)',
     habilidad: 'Paciencia y guía paso a paso',
     conducta:
       'Enseñarles sin burlarse ni apurarlos, mostrando con un ejemplo corto cómo mandar un reporte les ahorra tiempo.',
@@ -272,7 +272,7 @@ const SOFT_TEAM_SKILLS_DATA: SoftTeamSkillRow[] = [
     iniciales: 'CM',
     habilidad: 'Comunicación directa y respetuosa',
     situacionConcreta:
-      'Explicó con claridad a los jefes de oficina las reglas para pedir soporte por ticket, poniendo límites sanos sin perder la educación.',
+      'Explicó con claridad a los jefes de oficina las reglas para pedir ayuda por correo y WhatsApp de soporte, poniendo límites sanos sin perder la educación.',
     marco: 'Comunicación Asertiva',
     marcoUrl: 'https://es.wikipedia.org/wiki/Asertividad',
     marcoStyle:

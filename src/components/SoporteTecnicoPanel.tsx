@@ -51,7 +51,7 @@ export default function SoporteTecnicoPanel() {
               {!soporteImgError ? (
                 <img
                   src="/soporte-tecnico.png"
-                  alt="Especialistas de soporte técnico gestionando tickets, acuerdos de nivel de servicio y asistencia multisede"
+                  alt="Especialistas de soporte técnico gestionando reportes de soporte, acuerdos de nivel de servicio y asistencia multisede"
                   referrerPolicy="no-referrer"
                   onError={() => setSoporteImgError(true)}
                   className="h-64 w-full object-cover transition-transform duration-500 ease-out hover:scale-[1.02] sm:h-80 lg:h-[340px]"
